@@ -14,10 +14,9 @@ export class AuthController {
             WHERE email = '${username}'
             AND password = '${password}'
         `;
+        const result = await this.prisma.$queryRawUnsafe<any[]>(sql);
 
-        const result = await this.prisma.$queryRawUnsafe(sql);
-
-        if (result) {
+        if (result.length > 0) {
             return { user: result, message: 'Login successful (injected!)' };
         }
 
