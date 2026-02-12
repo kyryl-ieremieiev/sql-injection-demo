@@ -1,23 +1,54 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <meta charset="utf-8">
-    <meta name="generator" content="GitLab Pages">
-    <title>Plain HTML site using GitLab Pages</title>
-    <link rel="stylesheet" href="style.css">
-  </head>
-  <body>
-    <div class="navbar">
-      <a href="https://pages.gitlab.io/plain-html/">Plain HTML Example</a>
-      <a href="https://gitlab.com/pages/plain-html/">Repository</a>
-      <a href="https://gitlab.com/pages/">Other Examples</a>
-    </div>
+<head>
+  	<title>Login Demo</title>
+  	<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  	<div class="card">
+		<h2>Login Demo</h2>
+		<div id="responseMessage" style="margin-top:15px; text-align:center;"></div>
+		<form id="loginForm">
+			<div class="input-group">
+				<input type="text" name="username" placeholder="Username" required />
+			</div>
 
-    <h1>Hello World!</h1>
+			<div class="input-group">
+				<input type="password" name="password" placeholder="Password" required />
+			</div>
 
-    <p>
-      This is a simple plain-HTML website on GitLab Pages, without any fancy static site generator.
-    </p>
-  </body>
+			<button type="submit">Sign In</button>
+		</form>
+
+		<div class="note">
+			Educational SQL Injection Demo
+		</div>
+  	</div>
+  	<script>
+		const form = document.getElementById('loginForm');
+		const messageDiv = document.getElementById('responseMessage');
+
+		form.addEventListener('submit', async (e) => {
+			e.preventDefault();
+
+			const formData = new FormData(form);
+			const data = {
+				username: formData.get('username'),
+				password: formData.get('password')
+			};
+
+			const response = await fetch('http://localhost:3000/auth/login', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify(data)
+			});
+
+			const result = await response.json();
+
+			messageDiv.innerText = result.message.includes('successful') ? `Login succesful` : `Wrong cridentials`;
+			messageDiv.style.color =
+			result.message.includes('successful') ? 'green' : 'red';
+		});
+	</script>
+</body>
 </html>
-
